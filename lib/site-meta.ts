@@ -33,7 +33,8 @@ export const LANGUAGE_ALTERNATES = {
 
 // app/opengraph-image.tsx (English text in every language). Listed explicitly because a page that
 // sets its own openGraph only inherits the file-based image in the segment that holds the file.
-const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: "Paul Arthur Meteng — AI Engineer" };
+// LinkedIn and chat apps cache the image by URL: bump `v` whenever the design changes.
+const OG_IMAGE = { url: "/opengraph-image?v=2", width: 1200, height: 630, alt: "Paul Arthur Meteng — AI Engineer" };
 
 export function pageMetadata(lang: Lang): Metadata {
   const { title, description, ogLocale } = SITE_META[lang];
