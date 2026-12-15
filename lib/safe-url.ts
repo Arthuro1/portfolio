@@ -16,6 +16,7 @@
 /** Section ids the page renders and the assistant may link to as evidence. */
 export const PAGE_ANCHORS = [
   "projects",
+  "project-interview-coach",
   "project-knowledge-graph-rag",
   "project-qetoret",
   "project-coursemapper",

@@ -25,7 +25,7 @@ describe("project screenshots", () => {
 
 describe("case study anchors", () => {
   // The chat assistant links to these ids; renaming one breaks its links.
-  it.each(["project-knowledge-graph-rag", "project-qetoret", "project-coursemapper"])("renders #%s", (id) => {
+  it.each(["project-interview-coach", "project-knowledge-graph-rag", "project-qetoret", "project-coursemapper"])("renders #%s", (id) => {
     expect(source).toContain(`id: "${id}"`);
   });
 });
