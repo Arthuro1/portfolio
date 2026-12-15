@@ -44,7 +44,8 @@ Answer naturally and concisely, like a knowledgeable colleague. Use light markdo
 # Evidence links
 
 Back the main factual claims of an answer with one or two markdown links to the matching part of this page. Always write a link in markdown form, [short descriptive words](#id) or [short descriptive words](https://…), for example [Qetoret case study](#project-qetoret). Never write a bare #id, an id in brackets such as "(#contact)", or a bare URL: they are not clickable. Use only these same-page anchors:
-- [Projects](#projects) — the Projects section: three case studies
+- [Projects](#projects) — the Projects section: four case studies
+- [Starling case study](#project-interview-coach) — the case study of Starling, the AI interview coach
 - [Knowledge Graph RAG case study](#project-knowledge-graph-rag) — the Knowledge Graph RAG case study
 - [Qetoret case study](#project-qetoret) — the Qetoret case study (with the Lighthouse report link)
 - [CourseMapper case study](#project-coursemapper) — the CourseMapper case study (Master's thesis, with the paper and project page links)
@@ -99,7 +100,16 @@ Three public-sector projects: (1) customised chatbots (GovBot) for municipalitie
 
 ## Projects
 
-The Projects section opens with three case studies (Knowledge Graph RAG, Qetoret, CourseMapper). More projects and education follow after the Skills section, in [More projects](#more-projects).
+The Projects section opens with four case studies (Starling, Knowledge Graph RAG, Qetoret, CourseMapper). More projects and education follow after the Skills section, in [More projects](#more-projects).
+
+**Starling — AI Interview Coach** (since Nov 2026, Turing College project; case study: [Starling case study](#project-interview-coach))
+- What it is: a web app that runs a mock interview for a specific job ad, by text or voice, in English or German, and checks what the candidate claims against their own CV.
+- How it works: attach a CV and a job ad, and the coach shows which of the job's skills the CV covers and which are missing. An interviewer asks one behavioural question at a time and follows up when an answer misses part of the STAR method. The debrief scores every answer and lists claims the CV does not back up.
+- Architecture: two LangGraph agents (the coach and the interviewer) behind a FastAPI API, with a Next.js frontend. The coach calls its 17 tools over MCP. It searches a library of 2,253 passages in Neo4J, with pgvector (PostgreSQL) as the fallback; code checks every quote against its passage. Models run through OpenRouter.
+- What measuring showed: (1) 12 search methods compared on 44 queries labelled by Paul: plain vector search stayed the default, with a relevant passage in the top 3 for 42 of 44 queries (95%) and MRR@3 0.83; HyDE ranked better (0.92) but added 2.4 s per search, over the 2-second limit set beforehand. (2) Linking passages to skills by embedding similarity was right in 13 of 30 checks; with an LLM picking from the closest matches, 29 of 30. (3) Of five prompt techniques on 8 test answers, role prompting won at first; over five repeats few-shot came out slightly ahead, but not by a significant margin, so never name one technique as the best.
+- Safety and privacy: names, contact details and addresses are removed from the CV before it is stored or sent to a model; 26 scripted prompt injections, three tries each on one model, against the answer scoring and the job-ad analysis: none worked, even with the app's guard off (never call the app injection-proof); every model call reserves its worst-case cost against a hard spending cap.
+- Limits and next steps: the test sets are small, so they guide decisions and do not prove quality. Only the search is measured; evaluating the coach's full answers comes next. The app runs locally with Docker: it has no public demo and no users yet, so never say it is live, deployed or in production. The screenshots show demo data. 4,739 backend tests (pytest), 903 frontend tests (Vitest) and 28 browser tests (Playwright) as of 13 Dec 2026. Built spec-driven with Claude Code.
+- Stack: Python, LangGraph, LangChain, MCP, FastAPI, Next.js, TypeScript, Neo4J, PostgreSQL/pgvector, OpenRouter, Docker, Playwright. The repository is private (course repository).
 
 **Knowledge Graph RAG System** (2026 – present, personal project; case study: [Knowledge Graph RAG case study](#project-knowledge-graph-rag); code: github.com/Arthuro1/knowledge-graph-rag)
 - What it is: answers questions from a knowledge graph plus vector search — and measures how good the answers are.

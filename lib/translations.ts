@@ -96,7 +96,7 @@ export const translations = {
     projects: {
       title: "Projects",
       kicker: "What I've built",
-      subtitle: "Three case studies, with the numbers and where to check them.",
+      subtitle: "Four case studies, with the numbers behind them.",
       links: { live: "Live", code: "Code", paper: "Paper", page: "Project page", report: "Lighthouse report" },
       techLabel: "Technologies",
       tagsMore: "more technologies",
@@ -105,6 +105,61 @@ export const translations = {
       caseStudy: { open: "Read the case study", close: "Hide the case study" },
       shotViewer: { open: "Enlarge screenshot", close: "Close", prev: "Previous screenshot", next: "Next screenshot" },
       featured: [
+        {
+          title: "Starling — AI Interview Coach",
+          date: "2026 – present",
+          type: "Turing College project",
+          summary: "Runs a mock interview for a specific job ad, by text or voice, and checks what you claim against your own CV.",
+          shots: ["Interview debrief", "Job ad matched to the CV", "Mock interview", "Prompt injection blocked", "Skills the CV shows, and gaps"],
+          metrics: [
+            { value: "17", label: "tools the coach calls over MCP" },
+            { value: "95%", label: "searches with a relevant passage in the top 3", note: "42 of 44, labelled by me" },
+            { value: "0/26", label: "prompt injections that worked", note: "3 tries each, one model" },
+          ],
+          metricsNote: "Small test sets: they guide decisions, they don't prove quality. The app runs locally and the course repository is private. Screenshots show demo data.",
+          sections: [
+            {
+              heading: "Problem",
+              body: "Prepare for one specific job: which questions to expect, whether an answer is good, and whether your CV backs it up.",
+            },
+            {
+              heading: "How it works",
+              points: [
+                "Attach a CV and a job ad: the coach shows which of the job's skills your CV covers and which are missing",
+                "An interviewer asks one behavioural question at a time and follows up when an answer skips part of the STAR method (situation, task, action, result)",
+                "The debrief scores every answer and lists the claims your CV doesn't back up",
+              ],
+            },
+            {
+              heading: "Architecture",
+              body: "Two LangGraph agents, the coach and the interviewer, run behind a FastAPI API with a Next.js frontend. The coach calls its tools over MCP. It searches a library of 2,253 passages in Neo4J, with pgvector (PostgreSQL) as the fallback, and code checks every quote against its passage. The models run through OpenRouter.",
+            },
+            {
+              heading: "What measuring showed",
+              points: [
+                "**The simplest search stayed.** Of 12 methods on 44 queries, searching with a drafted answer (HyDE) ranked better (MRR@3 0.92 vs. 0.83) but added 2.4 s per search, over the 2-second limit I had set.",
+                "**Similar doesn't mean right.** Linking passages to skills by embedding similarity was right in 13 of 30 checks. With an LLM picking from the closest matches, it was 29 of 30.",
+                "**One run would have misled me.** Of five prompt techniques on 8 test answers, role prompting won at first. Over five repeats few-shot came out slightly ahead, but within the noise.",
+              ],
+            },
+            {
+              heading: "Safety & privacy",
+              points: [
+                "Names, contact details and addresses are removed from the CV before it is stored or sent to a model",
+                "26 scripted prompt injections, three tries each, against the answer scoring and the job-ad analysis: none worked, even with the app's guard off. The guard stops the obvious ones before they cost a model call.",
+                "Every model call reserves its worst-case cost first, against a hard spending cap",
+              ],
+            },
+            {
+              heading: "Limits & next",
+              points: [
+                "No public demo yet: the app runs locally with Docker.",
+                "Next: evaluating the coach's full answers. So far only the search behind them is measured.",
+                "4,739 backend tests (pytest), 903 frontend tests (Vitest) and 28 browser tests (Playwright), as of 13 Dec 2026. Built spec-driven with Claude Code.",
+              ],
+            },
+          ],
+        },
         {
           title: "Knowledge Graph RAG System",
           date: "2026 – present",
@@ -575,7 +630,7 @@ export const translations = {
     projects: {
       title: "Projekte",
       kicker: "Was ich gebaut habe",
-      subtitle: "Drei Fallstudien mit Zahlen und Quellen zum Nachprüfen.",
+      subtitle: "Vier Fallstudien mit den Zahlen dahinter.",
       links: { live: "Live", code: "Code", paper: "Paper", page: "Projektseite", report: "Lighthouse-Bericht" },
       techLabel: "Technologien",
       tagsMore: "weitere Technologien",
@@ -584,6 +639,61 @@ export const translations = {
       caseStudy: { open: "Fallstudie lesen", close: "Fallstudie schließen" },
       shotViewer: { open: "Screenshot vergrößern", close: "Schließen", prev: "Vorheriger Screenshot", next: "Nächster Screenshot" },
       featured: [
+        {
+          title: "Starling — KI-Interview-Coach",
+          date: "2026 – heute",
+          type: "Projekt am Turing College",
+          summary: "Führt ein Probeinterview zu einer konkreten Stellenanzeige, per Text oder Sprache, und gleicht die Aussagen mit dem eigenen Lebenslauf ab.",
+          shots: ["Interview-Auswertung", "Stellenanzeige und Lebenslauf im Abgleich", "Probeinterview", "Prompt Injection abgewehrt", "Belegte Fähigkeiten und Lücken"],
+          metrics: [
+            { value: "17", label: "Tools, die der Coach über MCP aufruft" },
+            { value: "95 %", label: "Suchen mit passender Textstelle in den Top 3", note: "42 von 44, von mir gelabelt" },
+            { value: "0/26", label: "erfolgreiche Prompt Injections", note: "je 3 Versuche, ein Modell" },
+          ],
+          metricsNote: "Kleine Testsets: Sie helfen bei Entscheidungen, sind aber kein Qualitätsnachweis. Die App läuft lokal, das Kurs-Repository ist privat. Die Screenshots zeigen Demodaten.",
+          sections: [
+            {
+              heading: "Problem",
+              body: "Sich auf eine bestimmte Stelle vorbereiten: Welche Fragen kommen, ist eine Antwort gut, und gibt der Lebenslauf sie her?",
+            },
+            {
+              heading: "So funktioniert es",
+              points: [
+                "Lebenslauf und Stellenanzeige anhängen: Der Coach zeigt, welche der geforderten Fähigkeiten der Lebenslauf belegt und welche fehlen",
+                "Ein Interviewer stellt eine Verhaltensfrage nach der anderen und hakt nach, wenn in einer Antwort ein Teil der STAR-Methode fehlt (Situation, Aufgabe, Handlung, Ergebnis)",
+                "Die Auswertung bewertet jede Antwort und listet Aussagen auf, die der Lebenslauf nicht belegt",
+              ],
+            },
+            {
+              heading: "Architektur",
+              body: "Zwei LangGraph-Agenten, der Coach und der Interviewer, laufen hinter einer FastAPI-Schnittstelle mit Next.js-Frontend. Der Coach ruft seine Tools über MCP auf. Er durchsucht eine Bibliothek mit 2.253 Textstellen in Neo4J, mit pgvector (PostgreSQL) als Ausweichlösung, und Code prüft jedes Zitat gegen seine Textstelle. Die Modelle laufen über OpenRouter.",
+            },
+            {
+              heading: "Was die Messung gezeigt hat",
+              points: [
+                "**Die einfachste Suche blieb.** Von 12 Methoden bei 44 Anfragen lag die Suche mit einer vorab entworfenen Antwort (HyDE) vorn (MRR@3 0,92 gegenüber 0,83), brauchte aber 2,4 s mehr pro Suche. Mein Limit lag bei 2 Sekunden.",
+                "**Ähnlich heißt nicht richtig.** Nach Embedding-Ähnlichkeit waren 13 von 30 geprüften Verknüpfungen zwischen Textstellen und Fähigkeiten richtig. Wählt ein LLM aus den nächsten Treffern aus, sind es 29 von 30.",
+                "**Ein einziger Lauf hätte mich getäuscht.** Von fünf Prompt-Techniken bei 8 Testantworten gewann zunächst Role Prompting. Über fünf Wiederholungen lag Few-Shot knapp vorn, aber innerhalb der Streuung.",
+              ],
+            },
+            {
+              heading: "Sicherheit & Datenschutz",
+              points: [
+                "Namen, Kontaktdaten und Adressen werden aus dem Lebenslauf entfernt, bevor er gespeichert oder an ein Modell gesendet wird",
+                "26 vorbereitete Prompt Injections mit je drei Versuchen gegen die Antwortbewertung und die Stellenanalyse: Keine hatte Erfolg, auch nicht bei abgeschaltetem Schutz der App. Der Schutz stoppt die offensichtlichen, bevor sie einen Modellaufruf kosten.",
+                "Jeder Modellaufruf reserviert vorab seine maximalen Kosten, gegen eine feste Ausgabengrenze",
+              ],
+            },
+            {
+              heading: "Grenzen & nächste Schritte",
+              points: [
+                "Noch keine öffentliche Demo: Die App läuft lokal mit Docker.",
+                "Als Nächstes: die vollständigen Antworten des Coachs evaluieren. Bisher ist nur die Suche dahinter gemessen.",
+                "4.739 Backend-Tests (pytest), 903 Frontend-Tests (Vitest) und 28 Browser-Tests (Playwright), Stand 13. Dezember 2026. Spec-getrieben mit Claude Code gebaut.",
+              ],
+            },
+          ],
+        },
         {
           title: "Knowledge Graph RAG System",
           date: "2026 – heute",
@@ -1054,7 +1164,7 @@ export const translations = {
     projects: {
       title: "Projets",
       kicker: "Ce que j'ai construit",
-      subtitle: "Trois études de cas, avec les chiffres et où les vérifier.",
+      subtitle: "Quatre études de cas, chiffres à l'appui.",
       links: { live: "En ligne", code: "Code", paper: "Article", page: "Page du projet", report: "Rapport Lighthouse" },
       techLabel: "Technologies",
       tagsMore: "autres technologies",
@@ -1063,6 +1173,61 @@ export const translations = {
       caseStudy: { open: "Lire l'étude de cas", close: "Masquer l'étude de cas" },
       shotViewer: { open: "Agrandir la capture", close: "Fermer", prev: "Capture précédente", next: "Capture suivante" },
       featured: [
+        {
+          title: "Starling — Coach d'entretien IA",
+          date: "2026 – présent",
+          type: "Projet Turing College",
+          summary: "Simule un entretien pour une offre d'emploi précise, à l'écrit ou à l'oral, et compare ce que vous affirmez à votre CV.",
+          shots: ["Bilan de l'entretien", "Offre d'emploi comparée au CV", "Entretien simulé", "Injection de prompt bloquée", "Compétences présentes et manquantes"],
+          metrics: [
+            { value: "17", label: "outils que le coach appelle via MCP" },
+            { value: "95 %", label: "recherches avec un passage pertinent dans le top 3", note: "42 sur 44, annotées par moi" },
+            { value: "0/26", label: "injections de prompt réussies", note: "3 essais chacune, un modèle" },
+          ],
+          metricsNote: "Petits jeux de test : ils aident à décider, ils ne prouvent pas la qualité. L'appli tourne en local et le dépôt du cours est privé. Les captures montrent des données de démo.",
+          sections: [
+            {
+              heading: "Problème",
+              body: "Se préparer pour un poste précis : à quelles questions s'attendre, si une réponse est bonne et si le CV la confirme.",
+            },
+            {
+              heading: "Fonctionnement",
+              points: [
+                "On joint un CV et une offre d'emploi : le coach montre quelles compétences demandées figurent dans le CV et lesquelles manquent",
+                "Un recruteur virtuel pose une question comportementale à la fois et relance quand il manque une partie de la méthode STAR (situation, tâche, action, résultat)",
+                "Le bilan note chaque réponse et liste les affirmations que le CV ne confirme pas",
+              ],
+            },
+            {
+              heading: "Architecture",
+              body: "Deux agents LangGraph, le coach et le recruteur, tournent derrière une API FastAPI avec un frontend Next.js. Le coach appelle ses outils via MCP. Il cherche dans une bibliothèque de 2 253 passages dans Neo4J, avec pgvector (PostgreSQL) en solution de repli, et du code vérifie chaque citation dans son passage. Les modèles passent par OpenRouter.",
+            },
+            {
+              heading: "Ce que la mesure a montré",
+              points: [
+                "**La recherche la plus simple est restée.** Sur 12 méthodes et 44 requêtes, chercher avec une réponse rédigée d'avance (HyDE) classait mieux (MRR@3 de 0,92 contre 0,83), mais ajoutait 2,4 s par recherche, au-delà de la limite de 2 secondes que j'avais fixée.",
+                "**Proche ne veut pas dire juste.** Par similarité d'embeddings, 13 liens vérifiés sur 30 entre passages et compétences étaient justes. Avec un LLM qui choisit parmi les plus proches, 29 sur 30.",
+                "**Un seul run m'aurait trompé.** Parmi cinq techniques de prompt sur 8 réponses de test, le role prompting l'emportait d'abord. Sur cinq répétitions, le few-shot passait légèrement devant, mais dans la marge de bruit.",
+              ],
+            },
+            {
+              heading: "Sécurité et confidentialité",
+              points: [
+                "Les noms, coordonnées et adresses sont retirés du CV avant qu'il soit enregistré ou envoyé à un modèle",
+                "26 injections de prompt scriptées, trois essais chacune, contre la notation des réponses et l'analyse d'offres : aucune n'a réussi, même avec la protection de l'appli désactivée. La protection arrête les plus évidentes avant qu'elles ne coûtent un appel au modèle.",
+                "Chaque appel à un modèle réserve d'abord son coût maximal, sous un plafond de dépenses strict",
+              ],
+            },
+            {
+              heading: "Limites et suite",
+              points: [
+                "Pas encore de démo publique : l'appli tourne en local avec Docker.",
+                "Ensuite : évaluer les réponses complètes du coach. Pour l'instant, seule la recherche qui les alimente est mesurée.",
+                "4 739 tests backend (pytest), 903 tests frontend (Vitest) et 28 tests navigateur (Playwright), au 13 décembre 2026. Construit en spec-driven avec Claude Code.",
+              ],
+            },
+          ],
+        },
         {
           title: "Système RAG avec graphe de connaissances",
           date: "2026 – présent",

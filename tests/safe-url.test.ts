@@ -42,7 +42,7 @@ describe("resolveSafeHref (Markdown link allowlist)", () => {
 
   it("covers every anchor the assistant is told to use", () => {
     expect([...PAGE_ANCHORS].sort()).toEqual(
-      ["contact", "experience", "more-projects", "project-coursemapper", "project-knowledge-graph-rag", "project-qetoret", "projects", "skills"],
+      ["contact", "experience", "more-projects", "project-coursemapper", "project-interview-coach", "project-knowledge-graph-rag", "project-qetoret", "projects", "skills"],
     );
   });
 

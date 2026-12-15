@@ -11,6 +11,19 @@ import CaseStudy, { type CaseStudyData } from "@/components/CaseStudy";
 // tests/project-shots.test.ts). The `id`s are anchors the chat links to.
 const FEATURED: CaseStudyData[] = [
   {
+    id: "project-interview-coach",
+    emblem: { src: "/projects/starling.svg", tile: "bg-white p-1.5 ring-1 ring-line" },
+    tags: ["LangGraph", "MCP", "FastAPI", "Next.js", "Python", "Neo4J", "PostgreSQL / pgvector", "OpenRouter", "LLM-as-Judge", "Docker", "Playwright"],
+    shots: [
+      "/projects/shots/interview-coach/01-debrief.webp",
+      "/projects/shots/interview-coach/02-job-match.webp",
+      "/projects/shots/interview-coach/03-interview.webp",
+      "/projects/shots/interview-coach/04-injection-blocked.webp",
+      "/projects/shots/interview-coach/05-cv-gaps.webp",
+    ],
+    links: [],
+  },
+  {
     id: "project-knowledge-graph-rag",
     emblem: { src: "/projects/knowledge-graph-rag.svg" },
     tags: ["Python", "LangChain", "Neo4J", "ChromaDB", "FastAPI", "LLM-as-Judge", "Evaluation", "Docker"],
