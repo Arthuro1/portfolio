@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { openChat } from "@/lib/chat-events";
 import Rich from "@/components/Rich";
@@ -16,10 +17,21 @@ export default function Hero() {
 
       <div className="relative max-w-5xl mx-auto w-full grid lg:grid-cols-[1.25fr_1fr] gap-12 items-center">
         <div>
-          <p className="rise inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand" style={{ animationDelay: "0ms" }}>
-            <span className="h-1.5 w-1.5 rotate-45 bg-accent-bright" aria-hidden="true" />
-            {h.badge}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-5">
+            <Image
+              src="/paul-arthur-meteng.webp"
+              alt={h.photoAlt}
+              width={72}
+              height={72}
+              unoptimized
+              priority
+              className="rise h-[72px] w-[72px] shrink-0 rounded-full object-cover ring-2 ring-brand/50 ring-offset-4 ring-offset-bg shadow-card"
+            />
+            <p className="rise inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand" style={{ animationDelay: "0ms" }}>
+              <span className="h-1.5 w-1.5 rotate-45 bg-accent-bright" aria-hidden="true" />
+              {h.badge}
+            </p>
+          </div>
           <h1 className="font-display font-extrabold tracking-tight leading-[0.95] text-6xl sm:text-7xl mt-5">
             Paul Arthur
             <br />
