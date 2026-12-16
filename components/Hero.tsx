@@ -107,7 +107,7 @@ export default function Hero() {
 }
 
 // The questions a recruiter asks first — availability, location, work mode,
-// languages, education — plus three facts that can be checked on this page.
+// languages, education.
 function Glance() {
   const { t } = useLanguage();
   const g = t.hero.glance;
@@ -138,15 +138,6 @@ function Glance() {
           </div>
         ))}
       </dl>
-
-      <ul className="mt-6 grid gap-4 border-t border-line pt-6">
-        {g.proof.map((p) => (
-          <li key={p.value} className="flex items-baseline gap-4">
-            <span className="w-20 shrink-0 whitespace-nowrap font-display text-2xl font-extrabold text-brand">{p.value}</span>
-            <span className="text-sm leading-snug text-ink/80">{p.label}</span>
-          </li>
-        ))}
-      </ul>
     </aside>
   );
 }
