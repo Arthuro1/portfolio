@@ -23,6 +23,7 @@ export const translations = {
       focusLabel: "Focus",
       focus: ["AI Engineering", "RAG & LLMs", "Production software"],
       availabilityLine: "Available at short notice · Ruhr area · remote or hybrid",
+      photoAlt: "Portrait of Paul Arthur Meteng",
       cta1: "See my projects",
       cta2: "Ask my AI assistant",
       cv: "Download CV (PDF)",
@@ -557,6 +558,7 @@ export const translations = {
       focusLabel: "Schwerpunkte",
       focus: ["AI Engineering", "RAG & LLMs", "Produktionsreife Software"],
       availabilityLine: "Kurzfristig verfügbar · Ruhrgebiet · remote oder hybrid",
+      photoAlt: "Porträt von Paul Arthur Meteng",
       cta1: "Projekte ansehen",
       cta2: "Meinen KI-Assistenten fragen",
       cv: "Lebenslauf (PDF)",
@@ -1091,6 +1093,7 @@ export const translations = {
       focusLabel: "Domaines",
       focus: ["Ingénierie IA", "RAG & LLM", "Logiciel en production"],
       availabilityLine: "Disponible rapidement · Ruhr · télétravail ou hybride",
+      photoAlt: "Portrait de Paul Arthur Meteng",
       cta1: "Voir mes projets",
       cta2: "Demander à mon assistant IA",
       cv: "CV (PDF, en anglais)",
@@ -1611,7 +1614,7 @@ export const translations = {
 export type Translations = {
   nav: { projects: string; experience: string; skills: string; contact: string; theme: string; language: string; menu: string };
   hero: {
-    badge: string; headline: string; description: string; focusLabel: string; focus: string[]; availabilityLine: string;
+    badge: string; headline: string; description: string; focusLabel: string; focus: string[]; availabilityLine: string; photoAlt: string;
     cta1: string; cta2: string; cv: string; cvFile: string;
     glance: {
       title: string; availability: string; availabilityValue: string; location: string; locationValue: string;
