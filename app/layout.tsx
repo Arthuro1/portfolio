@@ -5,6 +5,7 @@ import Providers from "@/components/Providers";
 import { LangHtml } from "@/context/LanguageContext";
 import { SITE_META, SITE_URL } from "@/lib/site-meta";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from "@vercel/analytics/next";
 
 // Latin subsets of the Google Fonts files, committed so neither visitors nor the build
 // contact Google. next/font/google crashed builds when Google intermittently served
@@ -111,6 +112,7 @@ export default function RootLayout({
         />
         <Providers>{children}</Providers>
         <SpeedInsights />
+        <Analytics />
       </body>
     </LangHtml>
   );

@@ -6,7 +6,7 @@ import Section from "@/components/Section";
 import Reveal from "@/components/Reveal";
 import TechChip from "@/components/TechChip";
 import LogoTile, { TILE_MOTION } from "@/components/LogoTile";
-import { ExternalIcon } from "@/components/icons";
+import { CheckIcon, ExternalIcon } from "@/components/icons";
 import { useFindable } from "@/lib/use-findable";
 
 // Logo (or an outline glyph where there is no company) and tech stack per
@@ -40,6 +40,9 @@ const JOBS: Job[] = [
 const VISIBLE_STACK = 5;
 
 const TRAINING_LOGO = "/logos/turing-college.png";
+// Index of the module in progress, per the Turing College roadmap: module 2
+// (LangChain & RAG) runs until Dec 21, 2026, module 3 until Jan 11, 2027.
+const TRAINING_CURRENT_STEP = 1;
 // In the order of t.experience.certificates. Images are 1200x900 captures of the linked pages.
 const CERTIFICATES = [
   {
@@ -128,17 +131,22 @@ export default function Experience() {
             <ol className="relative mt-4 grid gap-2 sm:grid-cols-4 sm:gap-4">
               <span className="absolute left-4 right-4 top-4 hidden h-px bg-line sm:block" aria-hidden="true" />
               {tr.steps.map((step, i) => {
-                const last = i === tr.steps.length - 1;
+                const done = i < TRAINING_CURRENT_STEP;
+                const current = i === TRAINING_CURRENT_STEP;
                 return (
-                  <li key={step} className="relative flex items-center gap-3 sm:flex-col sm:items-start">
+                  <li key={step} className="relative flex items-center gap-3 sm:flex-col sm:items-start" aria-current={current ? "step" : undefined}>
                     <span
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 font-mono text-xs font-bold ${
-                        last ? "border-accent-bright bg-accent-bright text-[rgb(9_13_31)]" : "border-brand bg-surface text-brand"
+                        done
+                          ? "border-brand-fill bg-brand-fill text-white"
+                          : current
+                            ? "border-accent-bright bg-accent-bright text-[rgb(9_13_31)]"
+                            : "border-line bg-surface text-muted"
                       }`}
                     >
-                      {i + 1}
+                      {done ? <CheckIcon className="h-4 w-4" /> : i + 1}
                     </span>
-                    <span className="text-sm font-bold text-ink">{step}</span>
+                    <span className={`text-sm font-bold ${done || current ? "text-ink" : "text-muted"}`}>{step}</span>
                   </li>
                 );
               })}

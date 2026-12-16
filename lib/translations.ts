@@ -40,11 +40,6 @@ export const translations = {
         languagesValue: "German C2 · English C2 · French (native)",
         education: "Education",
         educationValue: "M.Sc. Applied Computer Science, Uni Duisburg-Essen",
-        proof: [
-          { value: "3", label: "Claude features in production in Qetoret, my app for web and Android" },
-          { value: "2018", label: "first software job — chatbots for municipalities at Publicplan (part-time)" },
-          { value: "ACM", label: "co-authored research paper (LAK '24)" },
-        ],
       },
     },
     skills: {
@@ -575,11 +570,6 @@ export const translations = {
         languagesValue: "Deutsch C2 · Englisch C2 · Französisch (Muttersprache)",
         education: "Studium",
         educationValue: "M.Sc. Angewandte Informatik, Uni Duisburg-Essen",
-        proof: [
-          { value: "3", label: "Claude-Funktionen im Produktivbetrieb in Qetoret, meiner App für Web und Android" },
-          { value: "2018", label: "erster Job in der Softwareentwicklung — Chatbots für Kommunen bei Publicplan (Teilzeit)" },
-          { value: "ACM", label: "mitverfasstes Forschungspaper (LAK '24)" },
-        ],
       },
     },
     skills: {
@@ -1110,11 +1100,6 @@ export const translations = {
         languagesValue: "Allemand C2 · Anglais C2 · Français (langue maternelle)",
         education: "Formation",
         educationValue: "M.Sc. Informatique appliquée, Université de Duisburg-Essen",
-        proof: [
-          { value: "3", label: "fonctions Claude en production dans Qetoret, mon appli web et Android" },
-          { value: "2018", label: "premier poste de développeur — chatbots pour des municipalités chez Publicplan (temps partiel)" },
-          { value: "ACM", label: "article de recherche co-écrit (LAK '24)" },
-        ],
       },
     },
     skills: {
@@ -1619,7 +1604,6 @@ export type Translations = {
     glance: {
       title: string; availability: string; availabilityValue: string; location: string; locationValue: string;
       workMode: string; workModeValue: string; languages: string; languagesValue: string; education: string; educationValue: string;
-      proof: { value: string; label: string }[];
     };
   };
   // `showMore`: "{n}" is replaced by the number of collapsed skills.
