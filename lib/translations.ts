@@ -109,7 +109,7 @@ export const translations = {
           shots: ["Interview debrief", "Job ad matched to the CV", "Mock interview", "Prompt injection blocked", "Skills the CV shows, and gaps"],
           metrics: [
             { value: "17", label: "tools the coach calls over MCP" },
-            { value: "95%", label: "searches with a relevant passage in the top 3", note: "42 of 44, labelled by me" },
+            { value: "98%", label: "searches with a relevant passage in the top 3", note: "43 of 44, labelled by me" },
             { value: "0/26", label: "prompt injections that worked", note: "3 tries each, one model" },
           ],
           metricsNote: "Small test sets: they guide decisions, they don't prove quality. The app runs locally and the course repository is private. Screenshots show demo data.",
@@ -128,14 +128,15 @@ export const translations = {
             },
             {
               heading: "Architecture",
-              body: "Two LangGraph agents, the coach and the interviewer, run behind a FastAPI API with a Next.js frontend. The coach calls its tools over MCP. It searches a library of 2,253 passages in Neo4J, with pgvector (PostgreSQL) as the fallback, and code checks every quote against its passage. The models run through OpenRouter.",
+              body: "Two LangGraph agents, the coach and the interviewer, run behind a FastAPI API with a Next.js frontend. The coach calls its tools over MCP, and each answer names the tools it called. It searches a library of 2,253 passages in Neo4J, with pgvector (PostgreSQL) as the fallback, and code checks every quote against its passage. The models run through OpenRouter.",
             },
             {
               heading: "What measuring showed",
               points: [
-                "**The simplest search stayed.** Of 12 methods on 44 queries, searching with a drafted answer (HyDE) ranked better (MRR@3 0.92 vs. 0.83) but added 2.4 s per search, over the 2-second limit I had set.",
+                "**The better search costs time.** Of 12 methods on 44 queries, searching with a drafted answer (HyDE) put a relevant passage first for 38 queries, plain vector search for 32 (MRR@3 0.92 vs. 0.83). HyDE adds about 2.2 s per search, so under my first limit of 2 seconds plain search won. Knowing the figures, I raised the limit to 2.4 s, and HyDE is now the default.",
                 "**Similar doesn't mean right.** Linking passages to skills by embedding similarity was right in 13 of 30 checks. With an LLM picking from the closest matches, it was 29 of 30.",
                 "**One run would have misled me.** Of five prompt techniques on 8 test answers, role prompting won at first. Over five repeats few-shot came out slightly ahead, but within the noise.",
+                "**Answers too, provisionally.** On 20 check questions answered from fixed passages, 20 of 20 answers were grounded and relevant with HyDE's passages, 16 of 20 with plain vector search, by my blind labels. An LLM judge matched me on relevance (kappa 0.66) but not on grounding (0.25), so I label the rest myself before comparing.",
               ],
             },
             {
@@ -150,8 +151,8 @@ export const translations = {
               heading: "Limits & next",
               points: [
                 "No public demo yet: the app runs locally with Docker.",
-                "Next: evaluating the coach's full answers. So far only the search behind them is measured.",
-                "4,739 backend tests (pytest), 903 frontend tests (Vitest) and 28 browser tests (Playwright), as of 13 Dec 2026. Built spec-driven with Claude Code.",
+                "Next: labelling the other 72 answers and comparing the search methods on them. A live A/B test with thumbs up and down is built but has no ratings yet.",
+                "4,782 backend tests (pytest), 1,166 frontend tests (Vitest) and 37 browser tests (Playwright), as of 17 Dec 2026. Built spec-driven with Claude Code.",
               ],
             },
           ],
@@ -639,7 +640,7 @@ export const translations = {
           shots: ["Interview-Auswertung", "Stellenanzeige und Lebenslauf im Abgleich", "Probeinterview", "Prompt Injection abgewehrt", "Belegte Fähigkeiten und Lücken"],
           metrics: [
             { value: "17", label: "Tools, die der Coach über MCP aufruft" },
-            { value: "95 %", label: "Suchen mit passender Textstelle in den Top 3", note: "42 von 44, von mir gelabelt" },
+            { value: "98 %", label: "Suchen mit passender Textstelle in den Top 3", note: "43 von 44, von mir gelabelt" },
             { value: "0/26", label: "erfolgreiche Prompt Injections", note: "je 3 Versuche, ein Modell" },
           ],
           metricsNote: "Kleine Testsets: Sie helfen bei Entscheidungen, sind aber kein Qualitätsnachweis. Die App läuft lokal, das Kurs-Repository ist privat. Die Screenshots zeigen Demodaten.",
@@ -658,14 +659,15 @@ export const translations = {
             },
             {
               heading: "Architektur",
-              body: "Zwei LangGraph-Agenten, der Coach und der Interviewer, laufen hinter einer FastAPI-Schnittstelle mit Next.js-Frontend. Der Coach ruft seine Tools über MCP auf. Er durchsucht eine Bibliothek mit 2.253 Textstellen in Neo4J, mit pgvector (PostgreSQL) als Ausweichlösung, und Code prüft jedes Zitat gegen seine Textstelle. Die Modelle laufen über OpenRouter.",
+              body: "Zwei LangGraph-Agenten, der Coach und der Interviewer, laufen hinter einer FastAPI-Schnittstelle mit Next.js-Frontend. Der Coach ruft seine Tools über MCP auf, und jede Antwort nennt die Tools, die sie aufgerufen hat. Er durchsucht eine Bibliothek mit 2.253 Textstellen in Neo4J, mit pgvector (PostgreSQL) als Ausweichlösung, und Code prüft jedes Zitat gegen seine Textstelle. Die Modelle laufen über OpenRouter.",
             },
             {
               heading: "Was die Messung gezeigt hat",
               points: [
-                "**Die einfachste Suche blieb.** Von 12 Methoden bei 44 Anfragen lag die Suche mit einer vorab entworfenen Antwort (HyDE) vorn (MRR@3 0,92 gegenüber 0,83), brauchte aber 2,4 s mehr pro Suche. Mein Limit lag bei 2 Sekunden.",
+                "**Die bessere Suche kostet Zeit.** Von 12 Methoden bei 44 Anfragen setzte die Suche mit einer vorab entworfenen Antwort (HyDE) bei 38 Anfragen eine passende Textstelle an die erste Stelle, die reine Vektorsuche bei 32 (MRR@3 0,92 gegenüber 0,83). HyDE braucht etwa 2,2 s mehr pro Suche, also gewann unter meinem ersten Limit von 2 Sekunden die reine Suche. In Kenntnis der Zahlen habe ich das Limit auf 2,4 s angehoben; seitdem ist HyDE der Standard.",
                 "**Ähnlich heißt nicht richtig.** Nach Embedding-Ähnlichkeit waren 13 von 30 geprüften Verknüpfungen zwischen Textstellen und Fähigkeiten richtig. Wählt ein LLM aus den nächsten Treffern aus, sind es 29 von 30.",
                 "**Ein einziger Lauf hätte mich getäuscht.** Von fünf Prompt-Techniken bei 8 Testantworten gewann zunächst Role Prompting. Über fünf Wiederholungen lag Few-Shot knapp vorn, aber innerhalb der Streuung.",
+                "**Auch die Antworten, vorläufig.** Bei 20 Prüffragen, beantwortet aus festen Textstellen, waren mit den Textstellen von HyDE 20 von 20 Antworten belegt und relevant, mit reiner Vektorsuche 16 von 20, nach meinen blinden Labels. Ein LLM-Judge stimmte bei der Relevanz mit mir überein (Kappa 0,66), bei der Belegtheit nicht (0,25). Den Rest labele ich deshalb selbst, bevor ich vergleiche.",
               ],
             },
             {
@@ -680,8 +682,8 @@ export const translations = {
               heading: "Grenzen & nächste Schritte",
               points: [
                 "Noch keine öffentliche Demo: Die App läuft lokal mit Docker.",
-                "Als Nächstes: die vollständigen Antworten des Coachs evaluieren. Bisher ist nur die Suche dahinter gemessen.",
-                "4.739 Backend-Tests (pytest), 903 Frontend-Tests (Vitest) und 28 Browser-Tests (Playwright), Stand 13. Dezember 2026. Spec-getrieben mit Claude Code gebaut.",
+                "Als Nächstes: die übrigen 72 Antworten labeln und die Suchmethoden daran vergleichen. Ein Live-A/B-Test mit Daumen hoch und runter ist gebaut, hat aber noch keine Bewertungen.",
+                "4.782 Backend-Tests (pytest), 1.166 Frontend-Tests (Vitest) und 37 Browser-Tests (Playwright), Stand 17. Dezember 2026. Spec-getrieben mit Claude Code gebaut.",
               ],
             },
           ],
@@ -1169,7 +1171,7 @@ export const translations = {
           shots: ["Bilan de l'entretien", "Offre d'emploi comparée au CV", "Entretien simulé", "Injection de prompt bloquée", "Compétences présentes et manquantes"],
           metrics: [
             { value: "17", label: "outils que le coach appelle via MCP" },
-            { value: "95 %", label: "recherches avec un passage pertinent dans le top 3", note: "42 sur 44, annotées par moi" },
+            { value: "98 %", label: "recherches avec un passage pertinent dans le top 3", note: "43 sur 44, annotées par moi" },
             { value: "0/26", label: "injections de prompt réussies", note: "3 essais chacune, un modèle" },
           ],
           metricsNote: "Petits jeux de test : ils aident à décider, ils ne prouvent pas la qualité. L'appli tourne en local et le dépôt du cours est privé. Les captures montrent des données de démo.",
@@ -1188,14 +1190,15 @@ export const translations = {
             },
             {
               heading: "Architecture",
-              body: "Deux agents LangGraph, le coach et le recruteur, tournent derrière une API FastAPI avec un frontend Next.js. Le coach appelle ses outils via MCP. Il cherche dans une bibliothèque de 2 253 passages dans Neo4J, avec pgvector (PostgreSQL) en solution de repli, et du code vérifie chaque citation dans son passage. Les modèles passent par OpenRouter.",
+              body: "Deux agents LangGraph, le coach et le recruteur, tournent derrière une API FastAPI avec un frontend Next.js. Le coach appelle ses outils via MCP, et chaque réponse nomme les outils qu'elle a appelés. Il cherche dans une bibliothèque de 2 253 passages dans Neo4J, avec pgvector (PostgreSQL) en solution de repli, et du code vérifie chaque citation dans son passage. Les modèles passent par OpenRouter.",
             },
             {
               heading: "Ce que la mesure a montré",
               points: [
-                "**La recherche la plus simple est restée.** Sur 12 méthodes et 44 requêtes, chercher avec une réponse rédigée d'avance (HyDE) classait mieux (MRR@3 de 0,92 contre 0,83), mais ajoutait 2,4 s par recherche, au-delà de la limite de 2 secondes que j'avais fixée.",
+                "**La meilleure recherche coûte du temps.** Sur 12 méthodes et 44 requêtes, chercher avec une réponse rédigée d'avance (HyDE) plaçait un passage pertinent en tête pour 38 requêtes, la recherche vectorielle simple pour 32 (MRR@3 de 0,92 contre 0,83). HyDE ajoute environ 2,2 s par recherche : sous ma première limite de 2 secondes, la recherche simple l'emportait. Chiffres en main, j'ai relevé la limite à 2,4 s, et HyDE est désormais la méthode par défaut.",
                 "**Proche ne veut pas dire juste.** Par similarité d'embeddings, 13 liens vérifiés sur 30 entre passages et compétences étaient justes. Avec un LLM qui choisit parmi les plus proches, 29 sur 30.",
                 "**Un seul run m'aurait trompé.** Parmi cinq techniques de prompt sur 8 réponses de test, le role prompting l'emportait d'abord. Sur cinq répétitions, le few-shot passait légèrement devant, mais dans la marge de bruit.",
+                "**Les réponses aussi, à titre provisoire.** Sur 20 questions de contrôle traitées à partir de passages fixes, 20 réponses sur 20 étaient fondées et pertinentes avec les passages de HyDE, 16 sur 20 avec la recherche vectorielle simple, selon mes annotations à l'aveugle. Un juge LLM était d'accord avec moi sur la pertinence (kappa 0,66), pas sur le fondement (0,25) : j'annote donc le reste moi-même avant de comparer.",
               ],
             },
             {
@@ -1210,8 +1213,8 @@ export const translations = {
               heading: "Limites et suite",
               points: [
                 "Pas encore de démo publique : l'appli tourne en local avec Docker.",
-                "Ensuite : évaluer les réponses complètes du coach. Pour l'instant, seule la recherche qui les alimente est mesurée.",
-                "4 739 tests backend (pytest), 903 tests frontend (Vitest) et 28 tests navigateur (Playwright), au 13 décembre 2026. Construit en spec-driven avec Claude Code.",
+                "Ensuite : annoter les 72 réponses restantes et y comparer les méthodes de recherche. Un test A/B en direct avec pouce levé ou baissé est prêt, mais n'a encore aucune note.",
+                "4 782 tests backend (pytest), 1 166 tests frontend (Vitest) et 37 tests navigateur (Playwright), au 17 décembre 2026. Construit en spec-driven avec Claude Code.",
               ],
             },
           ],
