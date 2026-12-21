@@ -108,7 +108,7 @@ export const translations = {
           summary: "Runs a mock interview for a specific job ad, by text or voice, and checks what you claim against your own CV.",
           shots: ["Interview debrief", "Job ad matched to the CV", "Mock interview", "Prompt injection blocked", "Skills the CV shows, and gaps"],
           metrics: [
-            { value: "17", label: "tools the coach calls over MCP" },
+            { value: "18", label: "tools the coach calls over MCP" },
             { value: "98%", label: "searches with a relevant passage in the top 3", note: "43 of 44, labelled by me" },
             { value: "0/26", label: "prompt injections that worked", note: "3 tries each, one model" },
           ],
@@ -137,6 +137,7 @@ export const translations = {
                 "**Similar doesn't mean right.** Linking passages to skills by embedding similarity was right in 13 of 30 checks. With an LLM picking from the closest matches, it was 29 of 30.",
                 "**One run would have misled me.** Of five prompt techniques on 8 test answers, role prompting won at first. Over five repeats few-shot came out slightly ahead, but within the noise.",
                 "**Answers too, provisionally.** On 20 check questions answered from fixed passages, 20 of 20 answers were grounded and relevant with HyDE's passages, 16 of 20 with plain vector search, by my blind labels. An LLM judge matched me on relevance (kappa 0.66) but not on grounding (0.25), so I label the rest myself before comparing.",
+                "**A judge needs checking too.** I also ran DeepEval's metrics with an LLM judge. On the RAG answers, none of the three metrics I could compare with my labels reached the agreement I had set (kappa 0.6), so I don't claim their scores. On 26 recorded agent turns, it agreed with me every time on whether the task was done: 25 of 26 were.",
               ],
             },
             {
@@ -152,7 +153,8 @@ export const translations = {
               points: [
                 "No public demo yet: the app runs locally with Docker.",
                 "Next: labelling the other 72 answers and comparing the search methods on them. A live A/B test with thumbs up and down is built but has no ratings yet.",
-                "4,782 backend tests (pytest), 1,166 frontend tests (Vitest) and 37 browser tests (Playwright), as of 17 Dec 2026. Built spec-driven with Claude Code.",
+                "Monitoring is built and tested offline: LangSmith traces with users' text masked, health checks and alerts. It hasn't sent a live trace yet.",
+                "5,444 backend tests (pytest), 1,247 frontend tests (Vitest) and 52 browser tests (Playwright), as of 21 Dec 2026. Built spec-driven with Claude Code.",
               ],
             },
           ],
@@ -639,7 +641,7 @@ export const translations = {
           summary: "Führt ein Probeinterview zu einer konkreten Stellenanzeige, per Text oder Sprache, und gleicht die Aussagen mit dem eigenen Lebenslauf ab.",
           shots: ["Interview-Auswertung", "Stellenanzeige und Lebenslauf im Abgleich", "Probeinterview", "Prompt Injection abgewehrt", "Belegte Fähigkeiten und Lücken"],
           metrics: [
-            { value: "17", label: "Tools, die der Coach über MCP aufruft" },
+            { value: "18", label: "Tools, die der Coach über MCP aufruft" },
             { value: "98 %", label: "Suchen mit passender Textstelle in den Top 3", note: "43 von 44, von mir gelabelt" },
             { value: "0/26", label: "erfolgreiche Prompt Injections", note: "je 3 Versuche, ein Modell" },
           ],
@@ -668,6 +670,7 @@ export const translations = {
                 "**Ähnlich heißt nicht richtig.** Nach Embedding-Ähnlichkeit waren 13 von 30 geprüften Verknüpfungen zwischen Textstellen und Fähigkeiten richtig. Wählt ein LLM aus den nächsten Treffern aus, sind es 29 von 30.",
                 "**Ein einziger Lauf hätte mich getäuscht.** Von fünf Prompt-Techniken bei 8 Testantworten gewann zunächst Role Prompting. Über fünf Wiederholungen lag Few-Shot knapp vorn, aber innerhalb der Streuung.",
                 "**Auch die Antworten, vorläufig.** Bei 20 Prüffragen, beantwortet aus festen Textstellen, waren mit den Textstellen von HyDE 20 von 20 Antworten belegt und relevant, mit reiner Vektorsuche 16 von 20, nach meinen blinden Labels. Ein LLM-Judge stimmte bei der Relevanz mit mir überein (Kappa 0,66), bei der Belegtheit nicht (0,25). Den Rest labele ich deshalb selbst, bevor ich vergleiche.",
+                "**Auch ein Judge muss geprüft werden.** Zusätzlich habe ich Metriken von DeepEval mit einem LLM-Judge laufen lassen. Bei den RAG-Antworten erreichte keine der drei Metriken, die ich mit meinen Labels vergleichen konnte, die festgelegte Übereinstimmung (Kappa 0,6); ihre Werte führe ich deshalb nicht als Ergebnis an. Bei 26 aufgezeichneten Agenten-Schritten war er sich mit mir jedes Mal einig, ob die Aufgabe erledigt war: 25 von 26 waren es.",
               ],
             },
             {
@@ -683,7 +686,8 @@ export const translations = {
               points: [
                 "Noch keine öffentliche Demo: Die App läuft lokal mit Docker.",
                 "Als Nächstes: die übrigen 72 Antworten labeln und die Suchmethoden daran vergleichen. Ein Live-A/B-Test mit Daumen hoch und runter ist gebaut, hat aber noch keine Bewertungen.",
-                "4.782 Backend-Tests (pytest), 1.166 Frontend-Tests (Vitest) und 37 Browser-Tests (Playwright), Stand 17. Dezember 2026. Spec-getrieben mit Claude Code gebaut.",
+                "Das Monitoring ist gebaut und offline getestet: LangSmith-Traces mit maskierten Nutzertexten, Health-Checks und Alarme. Einen Live-Trace hat es noch nicht gesendet.",
+                "5.444 Backend-Tests (pytest), 1.247 Frontend-Tests (Vitest) und 52 Browser-Tests (Playwright), Stand 21. Dezember 2026. Spec-getrieben mit Claude Code gebaut.",
               ],
             },
           ],
@@ -1170,7 +1174,7 @@ export const translations = {
           summary: "Simule un entretien pour une offre d'emploi précise, à l'écrit ou à l'oral, et compare ce que vous affirmez à votre CV.",
           shots: ["Bilan de l'entretien", "Offre d'emploi comparée au CV", "Entretien simulé", "Injection de prompt bloquée", "Compétences présentes et manquantes"],
           metrics: [
-            { value: "17", label: "outils que le coach appelle via MCP" },
+            { value: "18", label: "outils que le coach appelle via MCP" },
             { value: "98 %", label: "recherches avec un passage pertinent dans le top 3", note: "43 sur 44, annotées par moi" },
             { value: "0/26", label: "injections de prompt réussies", note: "3 essais chacune, un modèle" },
           ],
@@ -1199,6 +1203,7 @@ export const translations = {
                 "**Proche ne veut pas dire juste.** Par similarité d'embeddings, 13 liens vérifiés sur 30 entre passages et compétences étaient justes. Avec un LLM qui choisit parmi les plus proches, 29 sur 30.",
                 "**Un seul run m'aurait trompé.** Parmi cinq techniques de prompt sur 8 réponses de test, le role prompting l'emportait d'abord. Sur cinq répétitions, le few-shot passait légèrement devant, mais dans la marge de bruit.",
                 "**Les réponses aussi, à titre provisoire.** Sur 20 questions de contrôle traitées à partir de passages fixes, 20 réponses sur 20 étaient fondées et pertinentes avec les passages de HyDE, 16 sur 20 avec la recherche vectorielle simple, selon mes annotations à l'aveugle. Un juge LLM était d'accord avec moi sur la pertinence (kappa 0,66), pas sur le fondement (0,25) : j'annote donc le reste moi-même avant de comparer.",
+                "**Un juge aussi se vérifie.** J'ai aussi lancé les métriques de DeepEval avec un juge LLM. Sur les réponses RAG, aucune des trois métriques comparables à mes annotations n'a atteint l'accord que j'avais fixé (kappa 0,6) : je ne présente donc pas leurs scores comme des résultats. Sur 26 tours d'agent enregistrés, il était chaque fois d'accord avec moi pour dire si la tâche était accomplie : 25 sur 26 l'étaient.",
               ],
             },
             {
@@ -1214,7 +1219,8 @@ export const translations = {
               points: [
                 "Pas encore de démo publique : l'appli tourne en local avec Docker.",
                 "Ensuite : annoter les 72 réponses restantes et y comparer les méthodes de recherche. Un test A/B en direct avec pouce levé ou baissé est prêt, mais n'a encore aucune note.",
-                "4 782 tests backend (pytest), 1 166 tests frontend (Vitest) et 37 tests navigateur (Playwright), au 17 décembre 2026. Construit en spec-driven avec Claude Code.",
+                "Le monitoring est construit et testé hors ligne : traces LangSmith avec le texte des utilisateurs masqué, contrôles de santé et alertes. Il n'a pas encore envoyé de trace en direct.",
+                "5 444 tests backend (pytest), 1 247 tests frontend (Vitest) et 52 tests navigateur (Playwright), au 21 décembre 2026. Construit en spec-driven avec Claude Code.",
               ],
             },
           ],
